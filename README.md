@@ -1,43 +1,67 @@
-# Gépi tanulás a hitelkártya-csalások felderítésére kiegyensúlyozatlan osztályozással
-Egy teljes körű gépi tanulási projekt, amely a Kaggle „Credit Card Fraud Detection” (hitelkártya-csalás észlelése) adatkészletét felhasználva elemzi és osztályozza a csalárd hitelkártya-tranzakciókat. A projekt kitér az adatok előfeldolgozására, a súlyos osztálykiegyensúlyozatlanság kezelésére, valamint különféle osztályozó algoritmusok teljesítményének összehasonlítására.
+# 💳 Bankkártyás Csalás Detektáló Rendszer (Credit Card Fraud Detector)
 
-## 📌 A projekt áttekintése
+Ez egy gépi tanulás alapú webes alkalmazás, amely valós időben képes azonosítani a gyanús bankkártyás tranzakciókat. Az alkalmazás a **SMOTE (Synthetic Minority Over-sampling Technique)** túlmintavételezési eljárással kombinált **Random Forest** osztályozót használja, hogy hatékonyan kezelje a rendkívül kiegyensúlyozatlan banki tranzakciós adathalmazokat.
 
-A hitelkártya-csalások felderítése egy klasszikus, nagy téttel bíró, erősen kiegyensúlyozatlan osztályozási feladat:
-* **Összes tranzakció:** 284 807
-* **Csalárd tranzakciók:** 492 (~0,172%)
-* **Jellemzők (attribútumok):** 28 darab, PCA-transzformáción átesett numerikus jellemző (`V1`–`V28`), kiegészítve az időponttal (`Time`), az összeggel (`Amount`) és a célváltozóval (`Class`).
-
-Mivel a szabályos tranzakciók az adatok több mint 99,8%-át teszik ki, az olyan hagyományos mérőszámok, mint a **pontosság (Accuracy)**, félrevezetőek lehetnek (egy naiv modell, amely minden tranzakciót szabályosnak jelöl, 99,8%-os pontosságot ér el, miközben egyetlen csalást sem ismer fel). A projekt során a legfontosabb optimalizálási mérőszámok a **felismerési arány (Recall)**, a **Precision-Recall AUC (PR-AUC)** és az **F1-érték (F1-Score)**.
-
-## 🛠️ Technológiai háttér és módszerek
-
-* **Nyelv:** Python
-* **Könyvtárak:** `pandas`, `numpy`, `scikit-learn`, `imbalanced-learn`, `matplotlib`, `seaborn`
-* **Kiegyensúlyozatlanság kezelése:** SMOTE (szintetikus kisebbségi túlmintavételezési technika), véletlenszerű alulmintavételezés (Random Under-Sampling) és költségérzékeny tanulás (`class_weight='balanced'`)
-* **Vizsgált modellek:**
-* Logisztikus regresszió (alapmodell)
-* Random Forest (véletlen erdő) osztályozó
-* XGBoost / LightGBM
+## 🚀 Élő Demó
+Az alkalmazás élesítve van és kipróbálható a Streamlit Community Cloud segítségével:
+👉 **[Ide illeszd be a Streamlit appod linkjét az élesítés után]**
 
 ---
 
-## 📊 Főbb eredmények és értékelés
+## 📊 Projekt Háttere és Üzleti Értéke
 
-| Modell | Módszer | Precizió (Precision) | Felismerési arány (Recall) | PR-AUC |
-| :--- | :--- | :--- | :--- | :--- |
-| **Logisztikus regresszió** | Alapmodell | 0,86 | 0,62 | 0,73 |
-| **Logisztikus regresszió** | Kiegyensúlyozott súlyok | 0,06 | 0,91 | 0,71 |
-| **Random Forest** | SMOTE | 0.88 | 0.82 | 0.85 |
-| **Random Forest** | Kiegyensúlyozott súlyok | **0.93** | **0.84** | **0.87** |
+A banki tranzakciók során a csalások aránya rendkívül alacsony (~0.17%). Egy naiv modell, amely mindenre azt mondja, hogy "biztonságos", 99.83%-os pontosságot (Accuracy) érne el, de teljesen használhatatlan lenne, mert egyetlen csalást sem venne észre.
 
-> *Tipp: A visszahívási arány (recall) előtérbe helyezésével több csalás azonosítható, bár ezzel együtt nőhet a téves riasztások száma is; ezeket azonban egy második ellenőrzési lépés során szűrhetjük.*
+A projekt során több modellt és adat-kiegyenlítési technikát hasonlítottunk össze a holdout (tartott) teszthalmazon:
+
+| Modell és Módszer | Precision (Csalások pontossága) | Recall (Csalások érzékenysége) | F1-Score | Téves riasztások aránya |
+| :--- | :---: | :---: | :---: | :---: |
+| **Eredeti Random Forest** | **87%** | 75% | 0.81 | ~0.00% |
+| **Alulmintavételezett RF** | 7% | **91%** | 0.12 | 3.00% |
+| **SMOTE Random Forest** 👑 | **42%** | **91%** | **0.58** | **0.05%** |
+
+### Miért a SMOTE + Random Forest a győztes?
+* **Magas biztonság:** A csalások **91%-át** sikeresen megállítja (Recall).
+* **Minimális ügyfél-bosszúság:** Az alulmintavételezéssel szemben (ahol rengeteg ártatlan tranzakciót zároltunk volna hibásan a 7%-os precízió miatt), a **SMOTE 42%-os precíziót** biztosít. Ez azt jelenti, hogy az indokolatlan kártyaletiltások száma elenyésző, miközben a biztonság maximális.
 
 ---
 
-## 🚀 Első lépések
+## 🛠️ Alkalmazás Funkciói
 
-### 1. A tárhely (repository) klónozása
+1. **Kézi Tranzakció Tesztelés:** A csúszkák segítségével megadhatod a tranzakció összegét, idejét, valamint finomhangolhatod az anonimizált PCA (V1-V10) értékeket, a modell pedig azonnal kiírja a csalás valószínűségét.
+2. **Csoportos Tesztelés (Batch Test):** Feltölthetsz egy tranzakciókat tartalmazó CSV fájlt (pl. a mellékelt `test_samples.csv` fájlt), és a rendszer egyszerre kiértékeli az összes sort, megjelenítve a modell pontosságát.
+
+---
+
+## 📦 Helyi Futtatás (Local Setup)
+
+Ha szeretnéd a saját számítógépeden futtatni a projektet, kövesd az alábbi lépéseket:
+
+### 1. Repozitórium klónozása
 ```bash
-git clone [https://github.com/](https://github.com/)<felhasználóneved>/credit-card-fraud-detection.git
-cd credit-card-fraud-detection
+git clone https://github.com/[felhasznaloneved]/[repo-neved].git
+cd [repo-neved]
+```
+
+### 2. Szükséges csomagok telepítése
+Javasolt egy virtuális környezet (venv) használata:
+```bash
+python -m venv venv
+source venv/bin/activate  # Windows esetén: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 3. Alkalmazás futtatása
+```bash
+streamlit run app.py
+```
+
+---
+
+## 📂 Repozitórium Szerkezete
+
+* `app.py`: A Streamlit webes alkalmazás forráskódja.
+* `model_pack.pkl`: A szerializált Random Forest modell és a RobustScaler skálázó objektum.
+* `requirements.txt`: A futtatáshoz szükséges Python könyvtárak listája.
+* `README.md`: Ez a leírás.
+* *(Opcionális)* `test_samples.csv`: Példa fájl a csoportos tesztelés kipróbálásához.
