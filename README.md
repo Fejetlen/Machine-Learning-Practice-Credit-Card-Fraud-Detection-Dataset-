@@ -66,3 +66,6 @@ streamlit run app.py
 * `README.md`: Ez a leírás.
 * `creditcard.csv`: Az eredeti adathalmaz kaggle-ről.
 * `test_samples.csv`: Példa fájl a csoportos tesztelés kipróbálásához.
+
+## Colab link
+https://colab.research.google.com/drive/1Jr-ivQBEI5fMHsH4ChUwQPf7CodC_tyg
