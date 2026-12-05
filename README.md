@@ -1,6 +1,6 @@
 # 💳 Bankkártyás Csalás Detektáló Rendszer (Credit Card Fraud Detector)
 
-Ez egy gépi tanulás alapú webes alkalmazás, amely valós időben képes azonosítani a gyanús bankkártyás tranzakciókat. Az alkalmazás a **SMOTE (Synthetic Minority Over-sampling Technique)** túlmintavételezési eljárással kombinált **Random Forest** osztályozót használja, hogy hatékonyan kezelje a rendkívül kiegyensúlyozatlan banki tranzakciós adathalmazokat.
+Ez egy gépi tanulás alapú webes alkalmazás, amely valós időben képes azonosítani a gyanús bankkártyás tranzakciókat. A modellt a jól ismert Kaggle Credit Card Fraud Detection adathalmazon tanítottam be (https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), és a rendkívül kiegyensúlyozatlan adatok hatékony kezelése érdekében SMOTE (Synthetic Minority Over-sampling Technique) túlmintavételezési eljárással kombinált Random Forest osztályozót alkalmaz.
 
 ## 🚀 Élő Demó
 Az alkalmazás élesítve van és kipróbálható a Streamlit Community Cloud segítségével:
@@ -64,4 +64,5 @@ streamlit run app.py
 * `model_pack.pkl`: A szerializált Random Forest modell és a RobustScaler skálázó objektum.
 * `requirements.txt`: A futtatáshoz szükséges Python könyvtárak listája.
 * `README.md`: Ez a leírás.
-* *(Opcionális)* `test_samples.csv`: Példa fájl a csoportos tesztelés kipróbálásához.
+* `creditcard.csv`: Az eredeti adathalmaz kaggle-ről.
+* `test_samples.csv`: Példa fájl a csoportos tesztelés kipróbálásához.
