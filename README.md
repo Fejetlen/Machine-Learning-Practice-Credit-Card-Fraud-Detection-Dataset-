@@ -39,7 +39,7 @@ Ha szeretnéd a saját számítógépeden futtatni a projektet, kövesd az aláb
 
 ### 1. Repozitórium klónozása
 ```bash
-git clone https://github.com/[felhasznaloneved]/[repo-neved].git
+git clone https://github.com/Fejetlen/Machine-Learning-Practice-Credit-Card-Fraud-Detection-Dataset-.git
 cd [repo-neved]
 ```
 
