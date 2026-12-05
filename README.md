@@ -4,7 +4,7 @@ Ez egy gépi tanulás alapú webes alkalmazás, amely valós időben képes azon
 
 ## 🚀 Élő Demó
 Az alkalmazás élesítve van és kipróbálható a Streamlit Community Cloud segítségével:
-👉 **[Ide illeszd be a Streamlit appod linkjét az élesítés után]**
+https://ccf-app.streamlit.app/
 
 ---
 
